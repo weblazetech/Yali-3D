@@ -1,207 +1,1095 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Icon from '../components/Icon.astro';
-import {
-  about,
-  carePrinciples,
-} from '../data/about';
 import { doctor } from '../data/doctor';
-import { clinic, isPrelaunch, publicAddress, statusLabel } from '../data/site';
-import DoctorTimeline from '../components/DoctorTimeline.astro';
 
-const hasTimeline = doctor.timeline.some((milestone) => milestone.verified);
-const qualifications = doctor.qualifications;
+const tocItems = [
+  { id: 'purpose', label: 'Why Yali Exists' },
+  { id: 'surgeon', label: 'Chief Surgeon' },
+  { id: 'hospital-mou', label: 'Hospital MoU & Sedation' },
+  { id: 'credentials', label: 'Verified Credentials' },
+  { id: 'philosophy', label: 'Care Commitments' },
+];
+
+const careCommitments = [
+  {
+    number: '01',
+    title: 'Zero Overtreatment Guarantee',
+    desc: 'Every surgical and restorative plan is anchored strictly in clinical pathology and biological longevity. We never impose commercial sales targets or recommend unneeded procedures.'
+  },
+  {
+    number: '02',
+    title: 'Surgeon-Led Flapless Precision',
+    desc: 'All surgical implant placements, bone grafting, and wisdom tooth extractions are evaluated and performed directly by Dr. B. V. Ramakrishna Reddy (MDS, OMFS), never outsourced to visiting part-timers.'
+  },
+  {
+    number: '03',
+    title: 'Radical Material Transparency',
+    desc: 'We exclusively use authenticated Straumann® (Switzerland) Swiss fixtures, monolithic CAD/CAM Zirconia, and 3M Filtek resins, providing official manufacturer serial codes and international patient warranty passports.'
+  },
+  {
+    number: '04',
+    title: 'Hospital-Grade Infection Control',
+    desc: 'Operating theatre sterility utilizing Class-B fractionated pre-vacuum autoclaves (EN 13060 compliant) with documented biological spore test verification for zero-infection clinical confidence.'
+  }
+];
+
+const verifiedCredentials = [
+  {
+    institution: 'SDM College of Dental Sciences',
+    location: 'Dharwad, Karnataka (2003–2008)',
+    degree: 'Bachelor of Dental Surgery (BDS)',
+    desc: 'Rigorous 5-year foundational clinical dental education at one of South-East Asia’s premier, top-ranked dental institutes.'
+  },
+  {
+    institution: 'Rajah Muthiah / Annamalai University',
+    location: 'Chidambaram (2009–2012)',
+    degree: 'MDS in Oral & Maxillofacial Surgery',
+    desc: 'Intensive 3-year surgical residency in 24/7 emergency hospital trauma OT, major maxillofacial pathology, and facial bone reconstructive surgery.'
+  },
+  {
+    institution: 'Sri Sai College of Dental Surgery',
+    location: 'Hyderabad (2012–2026)',
+    degree: 'Professor & Faculty of Implantology',
+    desc: '14 consecutive years of academic leadership, mentoring postgraduate surgical trainees, conducting surgical workshops, and guiding advanced implant cases.'
+  },
+  {
+    institution: 'FMS Dental Hospital Koti',
+    location: 'Hyderabad (2016–2022)',
+    degree: 'Former Head of Maxillofacial Center',
+    desc: 'Led hospital surgical department operations for 6 years, establishing sterile OT protocols, twilight anesthesia workflows, and complex trauma response.'
+  },
+  {
+    institution: 'Nice Children’s Hospital & SVS Neurosciences',
+    location: 'Hyderabad (Hospital Consultant)',
+    degree: 'Cleft Care & Craniofacial Consultant',
+    desc: 'Hospital OT privileges for pediatric cleft lip and palate corrective surgeries, general anesthesia cases, and multi-disciplinary cranial trauma.'
+  },
+  {
+    institution: 'American Heart Association (AHA)',
+    location: 'Certified Surgical Resuscitation',
+    degree: 'BLS & ACLS Certified Surgeon',
+    desc: 'Active credentials in Basic Life Support and Advanced Cardiac Life Support, ensuring acute medical emergency readiness and patient vital stability.'
+  }
+];
 ---
 
 <BaseLayout
-  title="About Yali and Dr. Reddy"
-  description="Yali Dental Clinic is a family dental clinic in Hyderabad, guided by Dr. B. V. Ramakrishna Reddy's implant and surgical experience. Read the clinic's purpose and care philosophy."
+  title="About Yali Dental Clinic | Hospital-Grade Maxillofacial & Implant Care"
+  description="Learn about Yali Dental Clinic in Hyderabad, founded by Senior Oral & Maxillofacial Surgeon Dr. B. V. Ramakrishna Reddy (MDS, 17+ years, 5,000+ implants) with hospital MoU backing."
 >
-  <PageHeader
-    title="About Yali and Dr. Reddy"
-    lead="A family dental clinic in Hyderabad, built around clear explanations and careful planning."
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'About' }]}
-    asideHeading="On this page"
-    asideLinks={[
-      { label: 'Why Yali exists', href: '#purpose' },
-      { label: 'Dr. Reddy', href: '#dr-reddy' },
-      { label: 'Care philosophy', href: '#philosophy' },
-      { label: 'Opening status', href: '#opening' },
-    ]}
-  >
-    <p class="tagline-block">{clinic.tagline}</p>
-  </PageHeader>
+  <!-- 1. Hero Header -->
+  <header class="about-hero">
+    <div class="container about-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">About</li>
+        </ol>
+      </nav>
 
-  <section class="section section--tight" aria-labelledby="purpose-heading" id="purpose">
-    <div class="container">
-      <div class="section-head section-head--wide">
-        <p class="eyebrow">Purpose</p>
-        <h2 id="purpose-heading">Why Yali exists</h2>
-      </div>
-      <div class="two-col">
-        <div class="prose">
-          {about.purpose.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-        <aside class="quote-block">
-          <p>{about.ambition}</p>
-          <p class="quote-block__source">Yali's ambition, not an accreditation claim.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight" aria-labelledby="approach-heading">
-    <div class="container">
-      <div class="section-head section-head--wide">
-        <p class="eyebrow">Approach</p>
-        <h2 id="approach-heading">How care is planned</h2>
-      </div>
-      <div class="two-col">
-        <div class="prose">
-          {about.approach.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-        <ul class="link-list">
-          <li>
-            <a href="/treatments/root-canals-crowns">
-              Root canal treatment and crowns
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </li>
-          <li>
-            <a href="/treatments/dental-implants">
-              Dental implants
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </li>
-          <li>
-            <a href="/treatments/oral-maxillofacial-care">
-              Oral and maxillofacial care
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </li>
-          <li>
-            <a href="/your-visit">
-              Your visit
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="dr-reddy" aria-labelledby="doctor-about-heading">
-    <div class="container doctor">
-      <div class="doctor__mark" aria-hidden="true">
-        <span class="doctor__monogram">BVR</span>
-        <span class="doctor__mark-caption">{doctor.locality}</span>
-      </div>
-      <div class="doctor__body">
-        <p class="eyebrow">The dentist</p>
-        <h2 id="doctor-about-heading">{doctor.name}</h2>
-        <p class="doctor__role">{doctor.role}</p>
-        {doctor.background.map((paragraph) => <p>{paragraph}</p>)}
-        <ul class="doctor__focus">
-          {doctor.focus.map((item) => <li>{item}</li>)}
-        </ul>
-        {qualifications.length > 0 && (
-          <div class="prose">
-            <h3>Qualifications</h3>
-            <ul>
-              {qualifications.map((qualification) => <li>{qualification}</li>)}
-            </ul>
-          </div>
-        )}
-      </div>
-    </div>
-  </section>
-
-  {hasTimeline && (
-    <section class="section section--sand" aria-labelledby="timeline-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Career</p>
-          <h2 id="timeline-heading">Selected milestones</h2>
-        </div>
-        <DoctorTimeline milestones={doctor.timeline.filter((milestone) => milestone.verified)} />
-      </div>
-    </section>
-  )}
-
-  <section class="section section--sand" id="philosophy" aria-labelledby="philosophy-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Care philosophy</p>
-        <h2 id="philosophy-heading">What we are committing to</h2>
-        <p class="lede">
-          These are working commitments for how Yali plans care, not claims about outcomes.
+      <div class="about-hero__content">
+        <div class="sub-badge">INSTITUTIONAL CLINICAL LEADERSHIP</div>
+        <h1 class="about-hero__title">
+          Founded by a Maxillofacial Surgeon. Built on Hospital Standards.
+        </h1>
+        <p class="about-hero__lead">
+          Yali Dental Clinic bridges the gap between ordinary storefront dental clinics and tertiary surgical safety. Established by Dr. B. V. Ramakrishna Reddy to deliver flapless implant precision, in-house 3D CBCT diagnostics, and radical material transparency under strict Class-B sterile standards.
         </p>
       </div>
-      <div class="principles">
-        {
-          carePrinciples.map((principle) => (
-            <article class="principle">
-              <p class="principle__index" aria-hidden="true">{principle.index}</p>
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
-            </article>
-          ))
-        }
-      </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="opening" aria-labelledby="opening-heading">
+  <!-- 2. Main Page Layout with Sticky Right-Hand "On This Page" Scrollspy -->
+  <section class="section section--about-content">
     <div class="container">
-      <div class="contact-grid">
-        <div>
-          <p class="eyebrow">Opening status</p>
-          <h2 id="opening-heading">{statusLabel.replace(/\.$/, '')}</h2>
-          <div class="prose" style="margin-top:1rem">
-            {
-              isPrelaunch ? (
-                <>
-                  <p>{about.opening}</p>
-                  <p>
-                    This page will be updated when the clinic confirms its address, hours, and contact details. Until
-                    then, no address or appointment availability is claimed.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    {clinic.name} is open in {clinic.city}. {' '}
-                    {publicAddress
-                      ? 'The address, consultation hours, and contact details are published on the contact page.'
-                      : 'Address and consultation hours are being added to the contact page.'}
-                  </p>
-                  <p>Appointments are confirmed manually after an enquiry.</p>
-                </>
-              )
-            }
+      <div class="about-two-col-layout">
+        
+        <!-- LEFT: Primary Content Column -->
+        <main class="about-main-content">
+          
+          <!-- Section 1: Why Yali Exists -->
+          <article class="about-card-section" id="purpose" data-toc-section>
+            <div class="card-section-header">
+              <div class="section-kicker">FOUNDING PURPOSE</div>
+              <h2 class="card-section-title">Why Yali Exists</h2>
+            </div>
+            
+            <div class="about-prose">
+              <p>
+                Most dental care in urban India takes place in high-street storefront clinics designed around retail convenience rather than surgical asepsis. When patients face complex bone atrophy, multi-unit dental implants, impacted teeth, or deep facial trauma, standard commercial setups often lack the sterile zoning, in-house volumetric CT diagnostics, and emergency life-support protocols required for hospital-grade outcomes.
+              </p>
+              <p>
+                <strong>Yali Dental Clinic was created to establish a different benchmark:</strong> an advanced maxillofacial surgical and restorative center engineered with five distinct clinical zones, Class-B pre-vacuum autoclaving, and on-site 3D CBCT imaging. Patients receive surgical solutions planned and executed directly by a veteran maxillofacial surgeon, backed by institutional tertiary hospital tie-ups.
+              </p>
+            </div>
+
+            <div class="callout-quote-box">
+              <div class="quote-icon" aria-hidden="true">“</div>
+              <p class="quote-text">
+                "Our guiding principle is simple: surgical precision without shortcuts, radical material transparency with verified manufacturer passports, and zero commercial overtreatment."
+              </p>
+              <span class="quote-author">— Dr. B. V. Ramakrishna Reddy, Chief Surgeon</span>
+            </div>
+          </article>
+
+          <!-- Section 2: Chief Surgeon (Centered Photo First, Info Starts Below) -->
+          <article class="about-card-section surgeon-profile-card" id="surgeon" data-toc-section>
+            <div class="card-section-header text-center">
+              <div class="section-kicker">CLINICAL LEADERSHIP</div>
+              <h2 class="card-section-title">Meet Your Chief Surgeon</h2>
+            </div>
+
+            <!-- Centered Photo Frame in the Middle -->
+            <div class="surgeon-centered-media">
+              <div class="surgeon-photo-wrapper">
+                <img
+                  src={doctor.photo}
+                  alt={doctor.name}
+                  width="360"
+                  height="420"
+                  class="surgeon-photo"
+                  loading="eager"
+                />
+                <div class="surgeon-experience-pill">
+                  <span class="pill-years">17+ Years</span>
+                  <span class="pill-label">Maxillofacial & Implant Experience</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor Information Starts Below Photo in that Order -->
+            <div class="surgeon-info-block">
+              <div class="doctor-identity text-center">
+                <h3 class="doctor-full-name">{doctor.name}</h3>
+                <p class="doctor-credentials-line">{doctor.degrees}</p>
+                <p class="doctor-title-line">{doctor.title} • {doctor.role}</p>
+              </div>
+
+              <!-- 4 Metric Cards -->
+              <div class="surgeon-metrics-grid">
+                <div class="metric-tile">
+                  <span class="metric-tile__num">17+ Yrs</span>
+                  <span class="metric-tile__label">Surgical Mastery</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile__num">5,000+</span>
+                  <span class="metric-tile__label">Implants Placed</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile__num">14 Yrs</span>
+                  <span class="metric-tile__label">Academic Professor</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-tile__num">BLS / ACLS</span>
+                  <span class="metric-tile__label">Certified Surgeon</span>
+                </div>
+              </div>
+
+              <!-- Narrative Bio -->
+              <div class="about-prose">
+                <p>
+                  Senior Oral & Maxillofacial Surgeon Dr. B. V. Ramakrishna Reddy brings 17+ years of surgical mastery and over 5,000 implants placed. He specializes in surgeon-led flapless precision implantology, full-arch All-on-4 bridges, and zygomatic solutions under tertiary hospital sterility.
+                </p>
+                <p>
+                  A former Head of Maxillofacial Center at FMS Dental Hospital Koti (6 years) and Professor of Implantology (14 years), Dr. Reddy personally plans and performs every surgical case with in-house 3D CBCT bone mapping.
+                </p>
+              </div>
+
+              <!-- Specialized Surgical Capabilities -->
+              <div class="surgeon-specialties-box">
+                <h4 class="specialties-title">Core Surgical Specializations</h4>
+                <div class="specialties-tags-grid">
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Flapless Precision Dental Implants (100% Genuine Straumann® Swiss)</span>
+                  </div>
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Complex Full-Arch Rehabilitation (All-on-4 & Hybrid Bridges)</span>
+                  </div>
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Zygomatic & Pterygoid Implants for Severe Bone Loss</span>
+                  </div>
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Impacted Wisdom Tooth Surgical Extractions (In-House 3D CBCT Nerve Mapping)</span>
+                  </div>
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Maxillofacial Facial Trauma & Mandibular Fracture Reconstruction</span>
+                  </div>
+                  <div class="specialty-tag">
+                    <span class="tag-check" aria-hidden="true">✓</span>
+                    <span>Congenital Cleft Lip & Palate Corrective Surgeries (Nice Children's Hospital)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 3: Hospital Partnership & MoU -->
+          <article class="about-card-section" id="hospital-mou" data-toc-section>
+            <div class="card-section-header">
+              <div class="section-kicker">INSTITUTIONAL BACKING</div>
+              <h2 class="card-section-title">Hospital Partnership & Sedation Privileges</h2>
+              <p class="section-header-lead">
+                Formal institutional Memorandum of Understanding (MoU) with Nice Children's Hospital ensures total clinical safety for complex surgical and pediatric cases.
+              </p>
+            </div>
+
+            <div class="hospital-mou-grid">
+              <div class="mou-feature-card">
+                <div class="mou-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                </div>
+                <h4>Tertiary Hospital OT Privileges</h4>
+                <p>
+                  Direct surgical access to major sterile operating suites at Nice Children's Hospital for extensive orthognathic corrective surgery, pediatric cleft reconstruction, and medically compromised patients requiring full hospital facilities.
+                </p>
+              </div>
+
+              <div class="mou-feature-card">
+                <div class="mou-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <h4>On-Call Senior Anesthesiologist</h4>
+                <p>
+                  For anxious adult patients or multi-hour surgical rehabilitations, an on-call Senior Consultant Anesthesiologist provides in-clinic conscious twilight IV sedation and continuous hemodynamics monitoring.
+                </p>
+              </div>
+
+              <div class="mou-feature-card">
+                <div class="mou-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                </div>
+                <h4>24/7 Trauma Emergency Protocol</h4>
+                <p>
+                  Bridging emergency maxillofacial trauma protocols, accident facial stabilization, and acute pediatric tooth reimplantation with seamless hospital transfer if required.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Section 4: Verified Credentials & Academic Career -->
+          <article class="about-card-section" id="credentials" data-toc-section>
+            <div class="card-section-header">
+              <div class="section-kicker">ACADEMIC & CLINICAL RECORD</div>
+              <h2 class="card-section-title">Verified Surgical Credentials</h2>
+              <p class="section-header-lead">
+                Every qualification, surgical residency, and academic professorship held by Dr. Reddy is fully documented and verifiable.
+              </p>
+            </div>
+
+            <div class="credentials-cards-grid">
+              {
+                verifiedCredentials.map((c, idx) => (
+                  <div class="credential-item-card">
+                    <div class="credential-top">
+                      <span class="cred-num">{(idx + 1).toString().padStart(2, '0')}</span>
+                      <span class="cred-location">{c.location}</span>
+                    </div>
+                    <h4 class="cred-institution">{c.institution}</h4>
+                    <p class="cred-degree">{c.degree}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </article>
+
+          <!-- Section 5: Care Commitments -->
+          <article class="about-card-section" id="philosophy" data-toc-section>
+            <div class="card-section-header">
+              <div class="section-kicker">PATIENT COMMITMENTS</div>
+              <h2 class="card-section-title">Four Working Care Commitments</h2>
+              <p class="section-header-lead">
+                These are non-negotiable operational standards for how every patient is received, diagnosed, and treated at Yali Dental Clinic.
+              </p>
+            </div>
+
+            <div class="commitments-grid">
+              {
+                careCommitments.map((item) => (
+                  <div class="commitment-card">
+                    <span class="commitment-index">{item.number}</span>
+                    <h4 class="commitment-title">{item.title}</h4>
+                  </div>
+                ))
+              }
+            </div>
+          </article>
+
+        </main>
+
+        <!-- RIGHT: Sticky "On This Page" Scrollspy Table of Contents -->
+        <aside class="about-toc-sidebar" aria-label="On this page navigation">
+          <div class="sticky-toc-box">
+            <div class="toc-header">
+              <span class="toc-kicker">ON THIS PAGE</span>
+            </div>
+            
+            <nav class="toc-nav-list" id="toc-nav">
+              {
+                tocItems.map((item, idx) => (
+                  <a
+                    href={`#${item.id}`}
+                    class={`toc-link ${idx === 0 ? 'is-active' : ''}`}
+                    data-toc-target={item.id}
+                  >
+                    <span class="toc-bullet" aria-hidden="true"></span>
+                    <span class="toc-label">{item.label}</span>
+                  </a>
+                ))
+              }
+            </nav>
+
+            <div class="toc-footer-card">
+              <p class="toc-footer-title">Need Guidance?</p>
+              <p class="toc-footer-desc">Consult directly with Dr. Reddy regarding complex surgical, implant, or trauma cases.</p>
+              <a href="/contact" class="toc-footer-btn">Contact Clinic</a>
+            </div>
           </div>
-          <div class="actions" style="margin-top:1.5rem">
-            <a class="btn btn--primary" href="/contact">
-              See contact status
-              <Icon name="arrow-right" class="btn__icon" />
-            </a>
-            <a class="btn btn--secondary" href="/treatments">Browse treatments</a>
-          </div>
-        </div>
-        <aside class="contact-aside">
-          <h2>What is confirmed</h2>
-          <ul>
-            <li>The clinic is intended for families in Hyderabad.</li>
-            <li>Published care areas: root canal treatment, crowns, dental implants, and oral and maxillofacial care.</li>
-            <li>
-              {publicAddress
-                ? 'The address and consultation hours are published on the contact page.'
-                : 'No address, consultation hours, or contact number is published until it is verified.'}
-            </li>
-          </ul>
         </aside>
+
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Sticky Scrollspy Navigation for "On this page"
+  function initAboutScrollSpy() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-toc-section]');
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-target]');
+
+    if (!sections.length || !tocLinks.length) return;
+
+    // Use IntersectionObserver to track which section is currently in view
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.id;
+          tocLinks.forEach((link) => {
+            const target = link.getAttribute('data-toc-target');
+            const isActive = target === activeId;
+            link.classList.toggle('is-active', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Smooth scroll handling when clicking a TOC link
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-toc-target');
+        if (targetId) {
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) {
+            const headerOffset = 90;
+            const elementPosition = targetSection.getBoundingClientRect().top + window.pageYOffset;
+            window.scrollTo({
+              top: elementPosition - headerOffset,
+              behavior: 'smooth'
+            });
+            if (history.replaceState) {
+              history.replaceState(null, '', `#${targetId}`);
+            }
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAboutScrollSpy);
+  } else {
+    initAboutScrollSpy();
+  }
+  document.addEventListener('astro:page-load', initAboutScrollSpy);
+</script>
+
+<style>
+  /* --------------------------------------------------------------------------
+     1. Hero Header
+     -------------------------------------------------------------------------- */
+  .about-hero {
+    background: linear-gradient(180deg, #fffcf9 0%, #fbf6ef 100%);
+    border-bottom: 1px solid var(--secondary-surface);
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--primary-brand);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--ink-charcoal);
+    font-weight: 600;
+  }
+
+  .sub-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.75rem;
+  }
+
+  .about-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink-charcoal);
+    max-width: 24ch;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-hero__lead {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Main Two-Column Layout (Content Left, Sticky TOC Right)
+     -------------------------------------------------------------------------- */
+  .section--about-content {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    background: var(--primary-bg);
+  }
+
+  .about-two-col-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .about-two-col-layout {
+      grid-template-columns: 1fr 280px;
+      gap: 3rem;
+    }
+  }
+
+  .about-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    min-width: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     About Card Section (Common Architecture with Defined Borders)
+     -------------------------------------------------------------------------- */
+  .about-card-section {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    box-shadow: 0 4px 20px rgba(56, 43, 43, 0.04);
+    scroll-margin-top: 100px;
+  }
+
+  .card-section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .card-section-header.text-center {
+    text-align: center;
+  }
+
+  .section-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.35rem;
+  }
+
+  .card-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-charcoal);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .section-header-lead {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0.5rem 0 0;
+  }
+
+  .about-prose p {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--ink-charcoal);
+    margin: 0 0 1rem;
+  }
+
+  .about-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Callout Quote Box */
+  .callout-quote-box {
+    margin-top: 1.75rem;
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-left: 4px solid var(--primary-brand);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+  }
+
+  .quote-icon {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--clay-soft);
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    opacity: 0.4;
+  }
+
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--brand-dark);
+    margin: 0 0 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-author {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --------------------------------------------------------------------------
+     Chief Surgeon Centered Layout
+     -------------------------------------------------------------------------- */
+  .surgeon-centered-media {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .surgeon-photo-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--secondary-surface);
+    box-shadow: 0 8px 24px rgba(56, 43, 43, 0.08);
+    background: #fbf6ef;
+  }
+
+  .surgeon-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 340 / 400;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .surgeon-experience-pill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(43, 33, 33, 0.9);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .pill-years {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #f1b606;
+  }
+
+  .pill-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f4ede3;
+  }
+
+  .surgeon-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .doctor-identity {
+    border-bottom: 1px solid var(--secondary-surface);
+    padding-bottom: 1.25rem;
+  }
+
+  .doctor-full-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 500;
+    color: var(--ink-charcoal);
+    margin: 0 0 0.35rem;
+  }
+
+  .doctor-credentials-line {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-brand);
+    margin: 0 0 0.25rem;
+  }
+
+  .doctor-title-line {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* Surgeon Metric Grid */
+  .surgeon-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .surgeon-metrics-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .metric-tile {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .metric-tile__num {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+  }
+
+  .metric-tile__label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Core Specialties */
+  .surgeon-specialties-box {
+    background: #fffcf9;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .specialties-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    margin: 0 0 1rem;
+  }
+
+  .specialties-tags-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .specialty-tag {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-charcoal);
+  }
+
+  .tag-check {
+    color: var(--primary-brand);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Section 3: Hospital MoU Grid
+     -------------------------------------------------------------------------- */
+  .hospital-mou-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 680px) {
+    .hospital-mou-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .mou-feature-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.35rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .mou-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--clay-soft);
+    color: var(--primary-brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mou-feature-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .mou-feature-card p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Section 4: Verified Credentials Grid (One after another)
+     -------------------------------------------------------------------------- */
+  .credentials-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .credential-item-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .credential-item-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(189, 39, 27, 0.35);
+    box-shadow: 0 4px 14px rgba(56, 43, 43, 0.05);
+  }
+
+  .credential-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .cred-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--primary-brand);
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+  }
+
+  .cred-location {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .cred-institution {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .cred-degree {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Section 5: Care Commitments Grid
+     -------------------------------------------------------------------------- */
+  .commitments-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 680px) {
+    .commitments-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .commitment-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .commitment-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(189, 39, 27, 0.35);
+    box-shadow: 0 4px 14px rgba(56, 43, 43, 0.05);
+  }
+
+  .commitment-index {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .commitment-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Right Column: Sticky "On This Page" Scrollspy Table of Contents
+     -------------------------------------------------------------------------- */
+  .about-toc-sidebar {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .about-toc-sidebar {
+      display: block;
+      position: sticky;
+      top: 96px;
+    }
+  }
+
+  .sticky-toc-box {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgba(56, 43, 43, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .toc-header {
+    border-bottom: 1px solid var(--secondary-surface);
+    padding-bottom: 0.65rem;
+  }
+
+  .toc-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--primary-brand);
+    display: block;
+    margin: 0;
+  }
+
+  .toc-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: all 0.2s ease;
+    border-left: 2px solid transparent;
+  }
+
+  .toc-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--secondary-surface);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .toc-link:hover {
+    color: var(--ink-charcoal);
+    background: #faf6f0;
+  }
+
+  .toc-link.is-active {
+    color: var(--primary-brand);
+    font-weight: 700;
+    background: #fff8f5;
+    border-left-color: var(--primary-brand);
+  }
+
+  .toc-link.is-active .toc-bullet {
+    background: var(--primary-brand);
+    transform: scale(1.4);
+  }
+
+  /* TOC Footer Promo Box */
+  .toc-footer-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .toc-footer-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .toc-footer-desc {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .toc-footer-btn {
+    display: inline-block;
+    text-align: center;
+    background: var(--primary-brand);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 0.35rem;
+    transition: background 0.2s ease;
+  }
+
+  .toc-footer-btn:hover {
+    background: var(--brand-dark);
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import { getTreatmentAnatomy } from '../data/treatment-anatomy';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const anatomy = getTreatmentAnatomy(slug);
+---
+
+<div class="treatment-explorer-container" aria-labelledby={`explorer-heading-${slug}`}>
+  <div class="explorer">
+    <div class="explorer__stage">
+      <div
+        class="stage"
+        data-treatment-explorer
+        data-treatment-stage
+        data-treatment-slug={slug}
+        data-hint-assembled={anatomy.hintAssembled}
+        data-hint-exploded={anatomy.hintExploded}
+        data-exploded="false"
+        tabindex="0"
+        role="button"
+        aria-label="Interactive 3D anatomy model: click or tap to explode and inspect parts"
+      >
+        <div class="stage__canvas" data-treatment-canvas></div>
+        
+        <!-- Interactive Anatomy Callouts: Hidden until exploded, then fade in -->
+        <div class="explorer__labels" aria-hidden="true">
+          <span class="explorer__label explorer__label--top">{anatomy.labels.top}</span>
+          <span class="explorer__label explorer__label--middle">{anatomy.labels.middle}</span>
+          <span class="explorer__label explorer__label--base">{anatomy.labels.base}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="explorer__body">
+      <h2 id={`explorer-heading-${slug}`}>{anatomy.title}</h2>
+      <p class="explorer__desc">{anatomy.desc}</p>
+
+      <ul class="explorer__legend">
+        {anatomy.legend.map((item) => (
+          <li>
+            <span class="explorer__legend-dot" aria-hidden="true"></span>
+            <p><span>{item.term}.</span> {item.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .treatment-explorer-container {
+    width: 100%;
+  }
+
+  /* Explorer layout: 3D model left, widened information right */
+  :global(.treatment-explorer-container .explorer) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    align-items: center;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  @media (min-width: 880px) {
+    :global(.treatment-explorer-container .explorer) {
+      grid-template-columns: 380px 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+  }
+
+  :global(.treatment-explorer-container .explorer__stage) {
+    width: 100%;
+    max-width: 380px;
+    margin: 0;
+  }
+
+  :global(.treatment-explorer-container .explorer__body) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  :global(.treatment-explorer-container .explorer__body h2) {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    color: var(--ink-charcoal);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  :global(.treatment-explorer-container .explorer__body p) {
+    max-width: none;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  :global(.treatment-explorer-container .explorer__legend) {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  :global(.treatment-explorer-container .explorer__legend li) {
+    display: grid;
+    grid-template-columns: 0.9rem 1fr;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  :global(.treatment-explorer-container .explorer__legend li p) {
+    max-width: none;
+  }
+
+  /* Make the 3D stage explicitly clickable with pointer feedback */
+  :global(.treatment-explorer-container .stage) {
+    cursor: pointer !important;
+    position: relative;
+    user-select: none;
+    outline: none;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  :global(.treatment-explorer-container .stage:hover) {
+    transform: translateY(-2px);
+  }
+
+  :global(.treatment-explorer-container .stage:focus-visible) {
+    box-shadow: 0 0 0 3px rgba(189, 39, 27, 0.4);
+    border-radius: var(--arch);
+  }
+
+  /* Anatomy Callout Labels: Hidden by default when intact, fade & slide in when exploded */
+  .explorer__labels {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  :global(.stage[data-exploded='true']) .explorer__labels {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .explorer__label--top {
+    top: 18%;
+    right: 8%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .explorer__label--middle {
+    top: 48%;
+    left: 6%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .explorer__label--base {
+    bottom: 20%;
+    right: 10%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.stage[data-exploded='true']) .explorer__label--top {
+    transform: translateY(-24px);
+  }
+
+  :global(.stage[data-exploded='true']) .explorer__label--middle {
+    transform: translateY(-8px);
+  }
+
+  :global(.stage[data-exploded='true']) .explorer__label--base {
+    transform: translateY(16px);
+  }
+</style>
+
+<script>
+  import '../scripts/treatment-explorer';
+</script>

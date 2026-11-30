@@ -1,99 +1,401 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import VisitStepper from '../components/VisitStepper.astro';
-import EnquiryPanel from '../components/EnquiryPanel.astro';
 import Icon from '../components/Icon.astro';
-import { beforeVisit, questionsToAsk, visitStages } from '../data/visit';
+import { beforeVisit } from '../data/visit';
 ---
 
 <BaseLayout
-  title="Your visit"
-  description="What to expect at a Yali Dental Clinic appointment: consultation, assessment, a discussion of options, planning, and follow-up, plus what to bring and questions worth asking."
+  title="Your Visit | Patient Journey & Clinical Preparation"
+  description="What to expect at a Yali Dental Clinic appointment: consultation, assessment, and preparation for your surgical or restorative care."
 >
-  <PageHeader
-    title="Your visit"
-    lead="A first appointment is a conversation and an assessment. This page sets out what to expect, what to bring, and what happens after treatment."
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Your visit' }]}
-    asideHeading="On this page"
-    asideLinks={[
-      { label: 'Before you come', href: '#before' },
-      { label: 'The five stages', href: '#stages' },
-      { label: 'Questions worth asking', href: '#questions' },
-      { label: 'Contact and enquiries', href: '#enquiry' },
-    ]}
-  />
+  <!-- 1. Hero Header -->
+  <header class="visit-hero">
+    <div class="container visit-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Your visit</li>
+        </ol>
+      </nav>
 
-  <section class="section section--tight" id="before" aria-labelledby="before-heading">
-    <div class="container">
-      <div class="two-col">
-        <div>
-          <div class="section-head">
-            <p class="eyebrow">Before you come</p>
-            <h2 id="before-heading">A little preparation helps</h2>
-            <p class="lede">
-              You do not need to arrive with a diagnosis. Notes about what you have noticed, and any records you already
-              have, make the appointment more useful.
-            </p>
-          </div>
-          <ul class="check-list">
-            {beforeVisit.map((item) => <li>{item}</li>)}
-          </ul>
+      <div class="visit-hero__content">
+        <div class="sub-badge">PATIENT CARE & CLINICAL PROTOCOLS</div>
+        <h1 class="visit-hero__title">
+          Your Visit to Yali Dental Clinic
+        </h1>
+        <p class="visit-hero__lead">
+          A first appointment is a thoughtful conversation, a detailed clinical examination, and transparent treatment planning. Here is what to expect and how to prepare for your consultation.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Single-Column Focused Layout -->
+  <section class="section section--visit-content">
+    <div class="container visit-layout">
+      <!-- Section 1: Before You Come -->
+      <article class="visit-card-section" id="before">
+        <div class="card-section-header">
+          <div class="section-kicker">APPOINTMENT PREPARATION</div>
+          <h2 class="card-section-title">A Little Preparation Helps</h2>
+          <p class="section-header-lead">
+            You do not need to arrive with a formal diagnosis. Notes about what you have noticed, and any historical records you already have, make your first appointment significantly more useful.
+          </p>
         </div>
-        <aside class="contact-aside">
-          <h2>If something is urgent</h2>
-          <p>
-            If you have facial swelling, difficulty breathing or swallowing, bleeding that does not stop, or severe pain
-            after an injury, seek urgent medical attention. This website is not an emergency service.
+
+        <div class="before-visit-grid">
+          <div class="before-visit-list-card">
+            <h3 class="inner-block-title">What to Bring & Keep in Mind</h3>
+            <ul class="visit-check-list">
+              {beforeVisit.map((item) => (
+                <li class="check-item">
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside class="urgent-aside-card">
+            <div class="urgent-aside-head">
+              <div class="urgent-dot" aria-hidden="true"></div>
+              <h3>If Something Is Urgent</h3>
+            </div>
+            <p>
+              If you have facial swelling, difficulty breathing or swallowing, bleeding that does not stop, or severe pain after an accident, seek urgent medical attention. This website is not an emergency triage service.
+            </p>
+            <p>
+              For other concerns, explain what you have noticed when you contact the clinic so the appropriate priority appointment can be arranged.
+            </p>
+            <a class="link-arrow" href="/contact">
+              See Contact Status
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Section 2: Contact Us Card (Blends with page and footer) -->
+      <article class="visit-card-section prefooter-contact-card" id="contact-card">
+        <div class="prefooter-contact-card__body">
+          <span class="prefooter-kicker">HAVE QUESTIONS ABOUT YOUR VISIT?</span>
+          <h2 class="prefooter-title">
+            Want to Know More? Contact Us
+          </h2>
+          <p class="prefooter-desc">
+            If you want to know more about our surgical procedures, pain-free anesthesia options, or would like to speak directly with our clinical team before booking, we are here to assist you with transparent answers.
           </p>
-          <p>
-            For other concerns, explain what you have noticed when you contact the clinic so the right appointment can be
-            arranged.
-          </p>
-          <a class="link-arrow" href="/contact">
-            Contact status
-            <Icon name="arrow-right" size={16} />
+        </div>
+        
+        <div class="prefooter-contact-card__actions">
+          <a href="/contact" class="btn btn--primary">
+            Contact Us
+            <Icon name="arrow-right" class="btn__icon" />
           </a>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sand" id="stages" aria-labelledby="stages-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The appointment</p>
-        <h2 id="stages-heading">Five stages, in order</h2>
-        <p class="lede">
-          Each stage has a purpose. You can ask for any part to be explained again, or pause before deciding.
-        </p>
-      </div>
-      <VisitStepper stages={visitStages} idPrefix="visit" label="Stages of a visit" />
-    </div>
-  </section>
-
-  <section class="section" id="questions" aria-labelledby="questions-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Questions</p>
-        <h2 id="questions-heading">Questions worth asking</h2>
-        <p class="lede">
-          You do not need to know the answers before you arrive. These are reasonable questions at any appointment, and
-          asking them should be part of the conversation.
-        </p>
-      </div>
-      <ul class="question-grid">
-        {questionsToAsk.map((question) => <li>{question}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="enquiry" aria-labelledby="enquiry-heading">
-    <div class="container container--narrow">
-      <EnquiryPanel
-        heading="Arrange a first appointment"
-        body="Yali is preparing to open in Hyderabad. Verified contact details are not published yet. When they are, you will be able to call or send a short WhatsApp message, and the clinic will confirm appointments manually."
-      />
+          <button type="button" class="btn btn--secondary" data-open-modal>
+            Book Consultation
+          </button>
+        </div>
+      </article>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* --------------------------------------------------------------------------
+     1. Hero Header
+     -------------------------------------------------------------------------- */
+  .visit-hero {
+    background: linear-gradient(180deg, #fffcf9 0%, #fbf6ef 100%);
+    border-bottom: 1px solid var(--secondary-surface);
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--primary-brand);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--ink-charcoal);
+    font-weight: 600;
+  }
+
+  .sub-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.75rem;
+  }
+
+  .visit-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink-charcoal);
+    max-width: 24ch;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .visit-hero__lead {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Single-Column Focused Layout
+     -------------------------------------------------------------------------- */
+  .section--visit-content {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    background: var(--primary-bg);
+  }
+
+  .visit-layout {
+    max-width: 1040px;
+    margin-inline: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* Card Section Common Styles */
+  .visit-card-section {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    box-shadow: 0 4px 20px rgba(56, 43, 43, 0.04);
+  }
+
+  .card-section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.35rem;
+  }
+
+  .card-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-charcoal);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .section-header-lead {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0.5rem 0 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Section 1: Before You Come
+     -------------------------------------------------------------------------- */
+  .before-visit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .before-visit-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  .before-visit-list-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .inner-block-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .visit-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink-charcoal);
+  }
+
+  .check-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--clay-soft);
+    color: var(--primary-brand);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .urgent-aside-card {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 14px;
+    padding: 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    justify-content: space-between;
+  }
+
+  .urgent-aside-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .urgent-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-brand);
+    flex-shrink: 0;
+  }
+
+  .urgent-aside-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .urgent-aside-card p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Section 2: Contact Us Card
+     -------------------------------------------------------------------------- */
+  .prefooter-contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 900px) {
+    .prefooter-contact-card {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .prefooter-contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-brand) 0%, var(--gold) 100%);
+  }
+
+  .prefooter-contact-card__body {
+    max-width: 62ch;
+  }
+
+  .prefooter-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .prefooter-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-charcoal);
+    margin: 0 0 0.5rem;
+  }
+
+  .prefooter-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .prefooter-contact-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 0.25rem;
+  }
+</style>

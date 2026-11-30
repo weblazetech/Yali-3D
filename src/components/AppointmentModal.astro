@@ -1,0 +1,595 @@
+---
+---
+
+<dialog id="appointment-modal" class="appointment-dialog" aria-labelledby="modal-title">
+  <div class="appointment-modal-card">
+    <button type="button" class="modal-close-btn" data-close-modal aria-label="Close appointment form">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- FORM VIEW -->
+    <div class="modal-form-view" data-modal-form-view>
+      <div class="modal-head">
+        <span class="modal-badge">PRIORITY CLINICAL ACCESS</span>
+        <h2 id="modal-title" class="modal-title">Book an Appointment</h2>
+        <p class="modal-subtitle">
+          Schedule your consultation with our surgical team. Same-day in-house 3D CBCT scans available.
+        </p>
+      </div>
+
+      <form class="modal-form" data-appointment-form>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-name">Patient Name *</label>
+            <input type="text" id="modal-name" name="name" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="modal-phone">Phone / WhatsApp *</label>
+            <input type="tel" id="modal-phone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-concern">Select Clinical Concern *</label>
+          <select id="modal-concern" name="concern" required>
+            <option value="" disabled selected>Choose a treatment or service...</option>
+            <option value="consultation">Consultation Only (Oral Exam & Diagnosis)</option>
+            <option value="cbct-scan">3D Scan & Surgical Consult (In-House 3D CBCT)</option>
+            <option value="dental-implants">Dental Implants (Straumann® Swiss Fixtures)</option>
+            <option value="zygomatic-implants">Zygomatic Implants (Severe Bone Loss)</option>
+            <option value="root-canal-treatment">Root Canal Treatment (Single-Sitting Rotary)</option>
+            <option value="dental-crowns">Dental Crowns (Custom Zirconia / Ceramic)</option>
+            <option value="dental-bridges">Dental Bridges (Fixed Tooth Replacement)</option>
+            <option value="dental-fillings">Biomimetic Tooth Fillings & Restoration</option>
+            <option value="dental-braces-aligners">Dental Braces & Clear Aligners</option>
+            <option value="hybrid-dentures">Fixed Hybrid Dentures (Full-Arch Restoration)</option>
+            <option value="kids-dentistry">Kids Dentistry (Pediatric Comfort Protocol)</option>
+            <option value="preventive-dentistry">Preventive Hygiene & Ultrasonic Cleaning</option>
+            <option value="oral-maxillofacial-care">Oral & Maxillofacial Care (Wisdom Teeth & TMJ)</option>
+            <option value="trauma">Accident & Facial Trauma (Emergency Priority)</option>
+            <option value="second-opinion">Second Opinion / Case Evaluation</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modal-date">Preferred Date</label>
+            <input type="date" id="modal-date" name="date" />
+          </div>
+          <div class="form-group">
+            <label for="modal-time">Preferred Time</label>
+            <select id="modal-time" name="time">
+              <option value="morning">Morning (10:00 AM – 1:00 PM)</option>
+              <option value="afternoon">Afternoon (2:00 PM – 5:00 PM)</option>
+              <option value="evening">Evening (5:00 PM – 8:00 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-notes">Additional Notes or Symptoms (Optional)</label>
+          <textarea id="modal-notes" name="notes" rows="2" placeholder="Briefly describe any pain, history, or specific questions..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary modal-submit-btn">
+          <span>Confirm Appointment Request</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <div class="modal-footer-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-brand)" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Strict Medical Confidentiality • Hospital-Grade Class-B Sterilization</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- SUCCESS CONFIRMATION VIEW (Replaces alert()) -->
+    <div class="modal-success-view" data-modal-success-view hidden>
+      <div class="success-icon-wrap" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      
+      <span class="modal-badge">REQUEST RECEIVED</span>
+      <h2 class="modal-title">Consultation Requested</h2>
+      <p class="modal-subtitle">
+        Thank you, <strong data-success-name>Patient</strong>. Our clinical coordination desk has received your request and will call you at <strong data-success-phone>your number</strong> shortly to confirm your exact appointment slot.
+      </p>
+
+      <div class="success-details-box">
+        <div class="success-detail-row">
+          <span class="detail-label">Facility</span>
+          <span class="detail-val">Yali Dental Clinic, Jubilee Hills, Hyderabad</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="detail-label">Chief Surgeon</span>
+          <span class="detail-val">Dr. B. V. Ramakrishna Reddy (MDS, OMFS)</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="detail-label">Direct Desk</span>
+          <a href="tel:+919876543210" class="detail-val detail-link">+91 98765 43210</a>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn--primary modal-done-btn" data-modal-done-btn>
+        <span>Done</span>
+      </button>
+    </div>
+
+  </div>
+</dialog>
+
+<style>
+  .appointment-dialog {
+    padding: 0;
+    border: none;
+    border-radius: 24px;
+    background: transparent;
+    max-width: 580px;
+    width: min(94vw, 580px);
+    margin: auto;
+    box-shadow: 0 24px 60px -15px rgb(56 52 52 / 0.35);
+  }
+
+  .appointment-dialog::backdrop {
+    background: rgb(56 52 52 / 0.6);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.25s var(--ease);
+  }
+
+  .appointment-modal-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 24px;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--secondary-surface);
+    background: var(--sand-soft);
+    color: var(--ink-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+
+  .modal-close-btn:hover {
+    background: var(--primary-brand);
+    color: #ffffff;
+    border-color: var(--primary-brand);
+  }
+
+  .modal-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+  }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+    color: var(--ink-charcoal);
+    margin-bottom: 0.35rem;
+  }
+
+  .modal-subtitle {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 520px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    letter-spacing: 0.01em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-surface);
+    background: var(--sand-soft);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--ink-charcoal);
+    outline: none;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  .form-group input,
+  .form-group select {
+    height: 48px;
+    padding: 0 1rem;
+    line-height: normal;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.65;
+  }
+
+  .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23382b2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px 16px;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  .form-group input[type="date"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.85rem;
+  }
+
+  .form-group input[type="date"]::-webkit-datetime-edit {
+    padding: 0;
+    margin: 0;
+    line-height: 46px;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-group input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+
+  .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    padding: 0;
+    margin: 0;
+    transition: opacity 0.2s;
+  }
+
+  .form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  .form-group textarea {
+    min-height: 72px;
+    padding: 0.75rem 1rem;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary-brand);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgb(189 39 27 / 0.12);
+  }
+
+  .modal-submit-btn {
+    min-height: 50px;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .modal-footer-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-top: 0.25rem;
+  }
+
+  /* Success confirmation view */
+  .modal-success-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+    animation: fadeIn 0.3s var(--ease);
+  }
+
+  .success-icon-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #eaf7ed;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 16px rgba(46, 125, 50, 0.15);
+    animation: scaleIn 0.35s var(--ease);
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .success-details-box {
+    width: 100%;
+    background: var(--sand-soft);
+    border: 1px solid var(--secondary-surface);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    text-align: left;
+    font-size: 0.88rem;
+  }
+
+  .success-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  @media (min-width: 480px) {
+    .success-detail-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .detail-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .detail-val {
+    color: var(--ink-charcoal);
+    font-weight: 600;
+  }
+
+  .detail-link {
+    color: var(--primary-brand);
+    text-decoration: none;
+  }
+
+  .detail-link:hover {
+    text-decoration: underline;
+  }
+
+  .modal-done-btn {
+    min-height: 48px;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  function setupAppointmentModal() {
+    const dialog = document.getElementById('appointment-modal') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    // Guard against duplicate listener registrations across page loads
+    if (dialog.dataset.initialized === 'true') return;
+    dialog.dataset.initialized = 'true';
+
+    const formView = dialog.querySelector<HTMLElement>('[data-modal-form-view]');
+    const successView = dialog.querySelector<HTMLElement>('[data-modal-success-view]');
+
+    const resetViews = () => {
+      if (formView && successView) {
+        formView.hidden = false;
+        successView.hidden = true;
+      }
+    };
+
+    // Attach open triggers to any button with [data-open-appointment-modal] or [data-open-modal]
+    const openBtns = document.querySelectorAll<HTMLElement>('[data-open-appointment-modal], [data-open-modal]');
+    openBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        resetViews();
+
+        // Prefill treatment if specified via data-treatment OR detect from URL path
+        let targetTreatment = (btn.dataset.treatment || '').trim().toLowerCase();
+        if (!targetTreatment) {
+          const path = window.location.pathname.replace(/\/+$/, '');
+          const match = path.match(/\/treatments\/([a-z0-9-]+)$/);
+          if (match && match[1]) {
+            targetTreatment = match[1].toLowerCase();
+          }
+        }
+
+        const concernSelect = dialog.querySelector<HTMLSelectElement>('#modal-concern');
+        if (concernSelect && targetTreatment) {
+          // 1. Direct value match (e.g. 'dental-implants')
+          let matched = Array.from(concernSelect.options).find((opt) => opt.value === targetTreatment);
+          // 2. Partial match on value or label
+          if (!matched) {
+            matched = Array.from(concernSelect.options).find((opt) =>
+              opt.value.includes(targetTreatment) ||
+              targetTreatment.includes(opt.value) ||
+              opt.textContent?.toLowerCase().includes(targetTreatment)
+            );
+          }
+          if (matched) {
+            concernSelect.value = matched.value;
+          }
+        }
+
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Close triggers
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close-modal]');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        dialog.close();
+      });
+    }
+
+    const doneBtn = dialog.querySelector<HTMLButtonElement>('[data-modal-done-btn]');
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => {
+        dialog.close();
+      });
+    }
+
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      resetViews();
+    });
+
+    // Close on backdrop click
+    dialog.addEventListener('click', (e) => {
+      const rect = dialog.getBoundingClientRect();
+      const isInDialog =
+        rect.top <= e.clientY &&
+        e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX &&
+        e.clientX <= rect.left + rect.width;
+      if (!isInDialog) {
+        dialog.close();
+      }
+    });
+
+    // Form submit simulation
+    const form = dialog.querySelector<HTMLFormElement>('[data-appointment-form]');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Securing Slot...</span>';
+        }
+
+        const nameInput = form.querySelector<HTMLInputElement>('#modal-name');
+        const phoneInput = form.querySelector<HTMLInputElement>('#modal-phone');
+        const patientName = nameInput?.value.trim() || 'Patient';
+        const patientPhone = phoneInput?.value.trim() || '';
+
+        setTimeout(() => {
+          // Display the in-modal success confirmation
+          const nameEl = dialog.querySelector<HTMLElement>('[data-success-name]');
+          const phoneEl = dialog.querySelector<HTMLElement>('[data-success-phone]');
+
+          if (nameEl) nameEl.textContent = patientName;
+          if (phoneEl) phoneEl.textContent = patientPhone || 'your contact number';
+
+          if (formView && successView) {
+            formView.hidden = true;
+            successView.hidden = false;
+          }
+
+          form.reset();
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>Confirm Appointment Request</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>`;
+          }
+        }, 500);
+      });
+    }
+  }
+
+  setupAppointmentModal();
+  document.addEventListener('astro:page-load', setupAppointmentModal);
+</script>
+

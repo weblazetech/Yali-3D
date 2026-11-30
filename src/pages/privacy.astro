@@ -1,50 +1,520 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
-import { privacy } from '../data/privacy';
+
+const privacyCards = [
+  {
+    num: '01',
+    kicker: 'WEBSITE DATA & BROWSING',
+    title: 'Digital Browsing & Zero Commercial Tracking',
+    lead: 'We believe patient privacy begins the moment you visit our website.',
+    paragraphs: [
+      'This website does not deploy third-party advertising trackers, cross-site profiling cookies, or behavioral advertising pixels. We do not sell, rent, or trade your web browsing activity to marketing networks.',
+      'To monitor technical health and loading speed, we use cookieless, privacy-preserving performance analytics (Vercel Web Analytics and Speed Insights). These tools collect aggregated technical metrics (such as page load duration and browser engine type) without collecting personal identifiers, IP addresses, or medical details.'
+    ],
+    highlights: [
+      '100% Cookieless performance measurement',
+      'Zero commercial advertising trackers or marketing pixels',
+      'Assets, fonts, and images hosted locally on our secure server'
+    ]
+  },
+  {
+    num: '02',
+    kicker: 'CLINICAL & HEALTH RECORDS',
+    title: 'Diagnostic & Medical Health Records Confidentiality',
+    lead: 'All dental, radiological, and surgical records are maintained under strict clinical confidentiality.',
+    paragraphs: [
+      'Your in-house 3D CBCT volumetric scans, digital intraoral radiographs, clinical photographs, medical histories, and surgical treatment plans are stored in encrypted clinical health storage.',
+      'Access to diagnostic records is strictly restricted to Dr. B. V. Ramakrishna Reddy and authorized clinical operating staff directly involved in your evaluation and surgical care.'
+    ],
+    highlights: [
+      'Sub-millimeter 3D CBCT scans stored under doctor-patient confidentiality',
+      'Encrypted medical-grade record management protocols',
+      'Zero commercial dissemination of diagnostic or patient images'
+    ]
+  },
+  {
+    num: '03',
+    kicker: 'COMMUNICATION & APPOINTMENTS',
+    title: 'Consultation Intake & Direct Communication',
+    lead: 'Information provided through our contact channels is used exclusively for clinical scheduling.',
+    paragraphs: [
+      'When you submit an appointment request, call our clinical desk, or message via WhatsApp, the information you provide (name, phone number, and scheduling preferences) is used solely to coordinate your consultation with Dr. Reddy.',
+      'Our clinical team does not broadcast unsolicited automated marketing messages or share contact lists with external third-party agencies.'
+    ],
+    highlights: [
+      'Direct communication handled exclusively by clinic coordination staff',
+      'Zero unsolicited automated marketing broadcasts',
+      'Prior scans shared via WhatsApp are filed directly into your confidential patient chart'
+    ]
+  },
+  {
+    num: '04',
+    kicker: 'MULTIDISCIPLINARY REFERRALS',
+    title: 'Surgical Referral & Hospital Continuity',
+    lead: 'Clinical information is shared only when essential for patient surgical safety.',
+    paragraphs: [
+      'In rare cases where complex maxillofacial pathology, orthognathic surgery, or general anesthesia requires tertiary hospital operating theatre resources, necessary radiological and surgical records are shared strictly with the accredited medical institution and attending anesthesiologist.',
+      'Such transfers occur exclusively with patient consent and follow standard medical transfer confidentiality protocols.'
+    ],
+    highlights: [
+      'Strict surgical safety data transfer protocols',
+      'Sharing limited to attending anesthesiologists and accredited surgical teams',
+      'Full patient disclosure prior to multidisciplinary consultations'
+    ]
+  },
+  {
+    num: '05',
+    kicker: 'PATIENT RIGHTS',
+    title: 'Your Rights & Record Portability',
+    lead: 'You maintain complete ownership of your personal and clinical health data.',
+    paragraphs: [
+      'As a patient of Yali Dental Clinic, you have the right to request full copies of your 3D CBCT scans, dental radiographs, treatment notes, and official manufacturer implant passports at any time.',
+      'If you wish to update your contact details or have questions regarding how your health data is maintained, our clinical desk will process your request promptly.'
+    ],
+    highlights: [
+      'Immediate access to digital DICOM 3D CBCT files upon request',
+      'Original manufacturer implant warranty passports provided on completion',
+      'Right to request record updates and contact preferences'
+    ]
+  }
+];
 ---
 
-<BaseLayout title={privacy.metaTitle} description={privacy.metaDescription}>
-  <PageHeader
-    title="Privacy"
-    lead={privacy.lead}
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
-  />
+<BaseLayout
+  title="Privacy Policy & Clinical Data Standards | Yali Dental Clinic Hyderabad"
+  description="Learn how Yali Dental Clinic protects patient privacy, health records, in-house 3D CBCT data, and confidential communication under strict medical standards."
+>
+  <!-- 1. Hero Header -->
+  <header class="privacy-hero">
+    <div class="container privacy-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Privacy</li>
+        </ol>
+      </nav>
 
-  <section class="section section--tight" aria-labelledby="privacy-details-heading">
+      <div class="privacy-hero__content">
+        <div class="sub-badge">PATIENT CONFIDENTIALITY & DATA STANDARDS</div>
+        <h1 class="privacy-hero__title">
+          Privacy Policy & Clinical Data Governance
+        </h1>
+        <p class="privacy-hero__lead">
+          How Yali Dental Clinic safeguards your personal and clinical health information across our digital platforms, in-house 3D radiological diagnostics, and surgical practice.
+        </p>
+
+        <!-- 4 Hospital Trust Pills -->
+        <div class="clinical-badges-strip">
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Doctor-Patient Confidentiality</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+            <span>Zero Third-Party Tracking</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>Encrypted 3D CBCT Storage</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Full Patient Record Portability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Main Privacy Cards Content Section -->
+  <section class="section section--privacy-cards">
     <div class="container container--narrow">
-      <h2 id="privacy-details-heading" class="sr-only">How this website handles information</h2>
-      <div class="privacy-sections">
+      <div class="privacy-cards-stack">
         {
-          privacy.sections.map((section) => (
-            <section class="privacy-section" aria-labelledby={`privacy-${section.heading.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
-              <h2 id={`privacy-${section.heading.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-              {section.list && (
-                <ul>
-                  {section.list.map((item) => (
-                    <li>{item}</li>
+          privacyCards.map((card) => (
+            <article class="privacy-card">
+              <div class="privacy-card__head">
+                <div class="privacy-card__meta">
+                  <span class="privacy-card__kicker">{card.kicker}</span>
+                  <span class="privacy-card__num">{card.num}</span>
+                </div>
+                <h2 class="privacy-card__title">{card.title}</h2>
+                <p class="privacy-card__lead">{card.lead}</p>
+              </div>
+
+              <div class="privacy-card__body">
+                {card.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+
+              <div class="privacy-card__highlights">
+                <span class="highlights-label">OUR COMMITMENT</span>
+                <ul class="highlights-list">
+                  {card.highlights.map((item) => (
+                    <li>
+                      <span class="highlight-check" aria-hidden="true">✓</span>
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
-              )}
-            </section>
+              </div>
+            </article>
           ))
         }
       </div>
-      <div class="contact-aside" style="margin-top:2.5rem">
-        <h2>Contact and privacy</h2>
-        <p>
-          The clinic's verified contact details, including a privacy contact, will be published with the opening
-          information. Until then, the contact page shows which details are confirmed.
-        </p>
-        <a class="link-arrow" href="/contact">
-          See contact status
-          <Icon name="arrow-right" size={16} />
-        </a>
+    </div>
+  </section>
+
+  <!-- 3. Contact Us Card (Blends with page and footer) -->
+  <section class="section section--pre-footer" id="contact-card" aria-labelledby="prefooter-privacy-heading">
+    <div class="container">
+      <div class="prefooter-contact-card">
+        <div class="prefooter-contact-card__body">
+          <span class="prefooter-kicker">QUESTIONS ABOUT YOUR DATA?</span>
+          <h2 id="prefooter-privacy-heading" class="prefooter-title">
+            Have Questions About Privacy? Contact Us
+          </h2>
+          <p class="prefooter-desc">
+            If you wish to request copies of your diagnostic 3D CBCT scans, update your clinical details, or speak directly with our clinical governance desk, we are at your service.
+          </p>
+        </div>
+        
+        <div class="prefooter-contact-card__actions">
+          <a href="/contact" class="btn btn--primary">
+            Contact Us
+            <Icon name="arrow-right" class="btn__icon" />
+          </a>
+          <button type="button" class="btn btn--secondary" data-open-modal>
+            Book Consultation
+          </button>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* --------------------------------------------------------------------------
+     1. Hero Header
+     -------------------------------------------------------------------------- */
+  .privacy-hero {
+    background: linear-gradient(180deg, #fffcf9 0%, #fbf6ef 100%);
+    border-bottom: 1px solid var(--secondary-surface);
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--primary-brand);
+  }
+
+  .breadcrumb [aria-current="page"] {
+    color: var(--ink-charcoal);
+    font-weight: 600;
+  }
+
+  .sub-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.75rem;
+  }
+
+  .privacy-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink-charcoal);
+    max-width: 24ch;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .privacy-hero__lead {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 68ch;
+    margin: 0 0 2rem;
+  }
+
+  .clinical-badges-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .clinical-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  .clinical-badge-pill svg {
+    color: var(--primary-brand);
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Privacy Cards Stack
+     -------------------------------------------------------------------------- */
+  .section--privacy-cards {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    background: var(--primary-bg);
+  }
+
+  .container--narrow {
+    max-width: 860px;
+  }
+
+  .privacy-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .privacy-card {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    box-shadow: 0 4px 20px rgba(56, 43, 43, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .privacy-card__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--secondary-surface);
+    padding-bottom: 1.25rem;
+  }
+
+  .privacy-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .privacy-card__kicker {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+  }
+
+  .privacy-card__num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+  }
+
+  .privacy-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-charcoal);
+    margin: 0;
+  }
+
+  .privacy-card__lead {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin: 0.35rem 0 0;
+  }
+
+  .privacy-card__body p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink-charcoal);
+    margin: 0 0 1rem;
+  }
+
+  .privacy-card__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Highlights Box */
+  .privacy-card__highlights {
+    background: #fffdfa;
+    border: 1px solid var(--secondary-surface);
+    border-left: 3px solid var(--primary-brand);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .highlights-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+  }
+
+  .highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .highlights-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: var(--ink-charcoal);
+  }
+
+  .highlight-check {
+    color: var(--primary-brand);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Pre-Footer Contact Us Card
+     -------------------------------------------------------------------------- */
+  .section--pre-footer {
+    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 4.5rem);
+    background: linear-gradient(180deg, var(--primary-bg) 0%, #f7f1e7 100%);
+    position: relative;
+  }
+
+  .prefooter-contact-card {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    padding: clamp(2rem, 4vw, 3rem);
+    box-shadow: 0 6px 24px rgba(56, 43, 43, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 900px) {
+    .prefooter-contact-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .prefooter-contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-brand) 0%, var(--gold) 100%);
+  }
+
+  .prefooter-contact-card__body {
+    max-width: 62ch;
+  }
+
+  .prefooter-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    display: block;
+    margin-bottom: 0.45rem;
+  }
+
+  .prefooter-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-charcoal);
+    margin: 0 0 0.75rem;
+  }
+
+  .prefooter-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .prefooter-contact-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .prefooter-contact-card__actions {
+      width: 100%;
+    }
+    .prefooter-contact-card__actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

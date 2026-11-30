@@ -26,4 +26,7 @@ export default defineConfig({
   },
   integrations: site ? [sitemap()] : [],
   devToolbar: { enabled: false },
+  redirects: {
+    '/treatments/root-canals-crowns': '/treatments/root-canal-treatment',
+  },
 });

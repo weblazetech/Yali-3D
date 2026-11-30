@@ -15,7 +15,7 @@ function isActive(href: string): boolean {
 <header class="site-header" data-site-header>
   <div class="container header__inner">
     <a class="brand" href="/" aria-label={`${clinic.name} home`}>
-      <Crest size={48} class="brand__crest" eager />
+      <Crest size={58} class="brand__crest" eager />
       <span class="brand__text">
         <span class="brand__name">YALI</span>
         <span class="brand__sub">Dental Clinic</span>
@@ -38,16 +38,13 @@ function isActive(href: string): boolean {
 
     <div class="header__actions">
       <button
-        class="motion-toggle"
+        class="btn btn--primary header-book-btn"
         type="button"
-        aria-pressed="false"
-        data-motion-toggle
-        title="Turn animated 3D and motion on or off"
+        data-open-appointment-modal
+        aria-haspopup="dialog"
       >
-        <Icon name="motion" />
-        <span class="motion-toggle__label" aria-hidden="true">Reduce motion</span>
-        <span class="sr-only">Reduce motion</span>
-        <span class="motion-toggle__state" data-motion-state aria-hidden="true">Off</span>
+        <span>Book Appointment</span>
+        <Icon name="arrow-right" size={14} />
       </button>
     </div>
 

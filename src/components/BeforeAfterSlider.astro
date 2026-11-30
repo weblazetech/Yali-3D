@@ -1,0 +1,655 @@
+---
+interface CaseStudy {
+  id: string;
+  pill: string;
+  tabLabel: string;
+  title: string;
+  supervisor: string;
+  initialDiagnosis: string;
+  clinicalTreatment: string;
+  beforeLabel: string;
+  afterLabel: string;
+  transitionNote: string;
+  beforeImage: string;
+  afterImage: string;
+}
+
+const caseStudies: CaseStudy[] = [
+  {
+    id: 'implant',
+    tabLabel: 'Dental Implant (Straumann®)',
+    pill: 'ADVANCED IMPLANTOLOGY CASE STUDY',
+    title: 'Straumann® Swiss Titanium Implant',
+    supervisor: 'Supervised by Chief Oral & Maxillofacial Surgeon',
+    initialDiagnosis: 'Missing lower molar with adjacent tooth drift and 3.2mm alveolar bone loss, confirmed via in-house 3D CBCT scan.',
+    clinicalTreatment: 'In-house 3D CBCT bone mapping, flapless Straumann® SLA fixture placement, and custom screw-retained monolithic zirconia crown.',
+    beforeLabel: 'Missing Molar & Bone Gap',
+    afterLabel: 'Natural Straumann® Crown',
+    transitionNote: 'Missing Tooth Gap → Anatomical Zirconia Crown',
+    beforeImage: '/images/cases/case-implant-before.jpg',
+    afterImage: '/images/cases/case-implant-after.jpg'
+  },
+  {
+    id: 'zygomatic',
+    tabLabel: 'Zygomatic & Full-Arch Rehab',
+    pill: 'MAXILLOFACIAL SURGERY CASE STUDY',
+    title: 'All-on-4 / Zygomatic Arch Reconstruction',
+    supervisor: 'Supervised by Chief Oral & Maxillofacial Surgeon',
+    initialDiagnosis: 'Severe maxillary atrophy (bone loss) unsuitable for conventional implants; previous denture intolerance.',
+    clinicalTreatment: 'Quad zygomatic and anterior fixture anchorage into stable malar bone under conscious sedation by Senior Anesthesiologist.',
+    beforeLabel: 'Severely Resorbed Arch',
+    afterLabel: 'Fixed Zirconia Full Bridge',
+    transitionNote: 'Severe Bone Deficit → Fixed Permanent Full Arch',
+    beforeImage: '/images/cases/case-reconstruction-before.jpg',
+    afterImage: '/images/cases/case-reconstruction-after.jpg'
+  },
+  {
+    id: 'trauma',
+    tabLabel: 'Accident Care & Emergency Repair',
+    pill: 'FACIAL TRAUMA & EMERGENCY CARE',
+    title: 'Same-Day Emergency Smile Restoration',
+    supervisor: 'Supervised by Chief Oral & Maxillofacial Surgeon',
+    initialDiagnosis: 'Anterior crown fracture and traumatic luxation from high-impact sports injury requiring immediate stabilization.',
+    clinicalTreatment: 'Emergency vital pulp preservation, composite biomimetic build-up, and immediate custom aesthetic ceramic restoration.',
+    beforeLabel: 'Traumatic Fracture',
+    afterLabel: 'Seamless Natural Contour',
+    transitionNote: 'Fractured Anterior → Symmetrical Natural Smile',
+    beforeImage: '/images/cases/case-trauma-before.jpg',
+    afterImage: '/images/cases/case-trauma-after.jpg'
+  }
+];
+---
+
+<section class="transformation-section" aria-labelledby="cases-heading">
+  <div class="container">
+    <div class="transformation-header">
+      <div class="section-badge">CLINICAL EXCELLENCE IN ACTION</div>
+      <h2 id="cases-heading" class="section-title">Visual Transformations & Case Studies</h2>
+      <p class="section-lede">
+        Explore clinical outcomes achieved through in-house 3D CBCT planning, hospital-grade surgical sterility, and genuine Straumann® biocompatible materials.
+      </p>
+
+      <!-- Case study selector pills -->
+      <div class="case-tabs" role="tablist" aria-label="Clinical Case Studies">
+        {caseStudies.map((item, index) => (
+          <button
+            type="button"
+            role="tab"
+            class={`case-tab ${index === 0 ? 'case-tab--active' : ''}`}
+            id={`tab-${item.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`case-panel-${item.id}`}
+            data-case-tab={item.id}
+          >
+            {item.tabLabel}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Case Study Cards Display Container -->
+    <div class="case-studies-container">
+      {caseStudies.map((item, index) => (
+        <div
+          class={`case-study-card ${index === 0 ? 'case-study-card--active' : ''}`}
+          id={`case-panel-${item.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${item.id}`}
+          data-case-card={item.id}
+          hidden={index !== 0}
+        >
+          <!-- Left Column: Interactive Before/After Visual Slider -->
+          <div class="slider-stage-wrapper">
+            <div class="slider-card">
+              <!-- Badges -->
+              <div class="slider-badge slider-badge--before">BEFORE</div>
+              <div class="slider-badge slider-badge--after">AFTER</div>
+
+              <!-- Interactive Split Canvas Stage -->
+              <div
+                class="comparison-canvas"
+                data-comparison-container
+                tabindex="0"
+                role="slider"
+                aria-label={`Interactive before and after comparison for ${item.title}`}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <!-- AFTER Visual (Underneath, full view) -->
+                <div class="comparison-layer comparison-layer--after" aria-hidden="true">
+                  <img
+                    src={item.afterImage}
+                    alt={`${item.title} - Restored Clinical Result`}
+                    class="visual-photo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <!-- BEFORE Visual (On top, clipped dynamically) -->
+                <div class="comparison-layer comparison-layer--before" data-before-layer>
+                  <img
+                    src={item.beforeImage}
+                    alt={`${item.title} - Initial Clinical Presentation`}
+                    class="visual-photo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <!-- Draggable Divider Handle Line -->
+                <div class="slider-divider" data-slider-divider style="left: 50%;">
+                  <div class="slider-handle" aria-hidden="true">
+                    <svg class="handle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                      <polyline points="9 18 15 12 9 6" transform="translate(6, 0) scale(-1, 1) translate(-24, 0)"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Hint Bar -->
+              <div class="slider-footer">
+                <span class="slider-hint">
+                  <span class="hint-dot">◉</span> Drag handle across smile
+                </span>
+                <span class="slider-case-note">{item.transitionNote}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Structured Clinical Case Study Details -->
+          <div class="case-study-details">
+            <div class="case-tag-pill">{item.pill}</div>
+            <h3 class="case-title">{item.title}</h3>
+            <p class="case-supervisor">{item.supervisor}</p>
+
+            <div class="case-block">
+              <span class="case-block__label">INITIAL DIAGNOSIS</span>
+              <p class="case-block__text">{item.initialDiagnosis}</p>
+            </div>
+
+            <div class="case-block">
+              <span class="case-block__label">CLINICAL TREATMENT PERFORMED</span>
+              <p class="case-block__text">{item.clinicalTreatment}</p>
+            </div>
+
+            <div class="case-cta-wrapper">
+              <button
+                type="button"
+                class="btn btn--primary case-cta-btn"
+                data-open-appointment-modal
+                data-treatment="cbct-scan"
+              >
+                <span>Book 3D Scan & Surgical Consult</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .transformation-section {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+    background: var(--primary-bg);
+  }
+
+  .transformation-header {
+    text-align: center;
+    max-width: 820px;
+    margin-inline: auto;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    color: var(--ink-charcoal);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.015em;
+  }
+
+  .section-lede {
+    color: var(--ink-muted);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* Category pills */
+  .case-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .case-tab {
+    padding: 0.65rem 1.35rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--secondary-surface);
+    background: var(--sand-soft);
+    color: var(--ink-charcoal);
+    cursor: pointer;
+    transition: all 0.22s var(--ease);
+  }
+
+  .case-tab:hover {
+    background: var(--secondary-surface);
+    border-color: var(--secondary-surface);
+  }
+
+  .case-tab--active {
+    background: var(--primary-brand) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-brand) !important;
+    box-shadow: 0 4px 14px -3px rgb(176 100 73 / 0.4);
+  }
+
+  /* Two-column layout */
+  .case-studies-container {
+    width: 100%;
+  }
+
+  .case-study-card {
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  .case-study-card--active {
+    display: grid;
+  }
+
+  @media (min-width: 960px) {
+    .case-study-card {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  /* Left column: Visual Stage Card */
+  .slider-stage-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slider-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 36px -12px rgb(56 52 52 / 0.08);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .slider-badge {
+    position: absolute;
+    top: 1.25rem;
+    z-index: 10;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+    pointer-events: none;
+    text-transform: uppercase;
+  }
+
+  .slider-badge--before {
+    left: 1.25rem;
+    background: rgb(56 52 52 / 0.85);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+  }
+
+  .slider-badge--after {
+    right: 1.25rem;
+    background: rgb(176 100 73 / 0.9);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Comparison Stage Canvas */
+  .comparison-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 7 / 4.8;
+    min-height: 320px;
+    overflow: hidden;
+    user-select: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    outline: none;
+    background: #fdfbf7;
+  }
+
+  .comparison-canvas:focus-visible {
+    outline: 2px solid var(--primary-brand);
+    outline-offset: -2px;
+  }
+
+  .comparison-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .comparison-layer--before {
+    z-index: 4;
+    clip-path: inset(0 calc(100% - 50%) 0 0);
+    will-change: clip-path;
+  }
+
+  .comparison-layer--after {
+    z-index: 2;
+  }
+
+  .visual-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  /* Divider Bar & Handle */
+  .slider-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ink-charcoal);
+    z-index: 6;
+    pointer-events: none;
+    transform: translateX(-50%);
+    will-change: left;
+  }
+
+  .slider-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--ink-charcoal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-charcoal);
+  }
+
+  .handle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Slider Footer */
+  .slider-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.35rem;
+    background: #ffffff;
+    border-top: 1px solid var(--sand-soft);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .slider-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+  }
+
+  .hint-dot {
+    color: var(--primary-brand);
+    font-size: 0.75rem;
+  }
+
+  .slider-case-note {
+    font-weight: 600;
+    color: var(--ink-charcoal);
+  }
+
+  /* Right column: Details Card */
+  .case-study-details {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3.5vw, 2.35rem);
+    box-shadow: 0 16px 36px -12px rgb(56 52 52 / 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .case-tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .case-title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--ink-charcoal);
+    margin-bottom: 0.35rem;
+    line-height: 1.2;
+  }
+
+  .case-supervisor {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--sand-soft);
+  }
+
+  .case-block {
+    background: var(--sand-soft);
+    border: 1px solid var(--secondary-surface);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .case-block__label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary-brand);
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+  }
+
+  .case-block__text {
+    font-size: 0.92rem;
+    color: var(--ink-charcoal);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .case-cta-wrapper {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .case-cta-btn {
+    width: 100%;
+    min-height: 52px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 640px) {
+    .slider-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+  }
+</style>
+
+<script>
+  function setupBeforeAfterSliders() {
+    // Tab switching logic
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-case-tab]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-case-card]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.caseTab;
+        if (!targetId) return;
+
+        tabs.forEach((t) => {
+          t.classList.toggle('case-tab--active', t === tab);
+          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        });
+
+        cards.forEach((card) => {
+          const isActive = card.dataset.caseCard === targetId;
+          card.classList.toggle('case-study-card--active', isActive);
+          card.hidden = !isActive;
+        });
+      });
+    });
+
+    // Slider dragging logic for each comparison canvas
+    const containers = document.querySelectorAll<HTMLElement>('[data-comparison-container]');
+
+    containers.forEach((container) => {
+      const beforeLayer = container.querySelector<HTMLElement>('[data-before-layer]');
+      const divider = container.querySelector<HTMLElement>('[data-slider-divider]');
+      if (!beforeLayer || !divider) return;
+
+      const activeBeforeLayer = beforeLayer;
+      const activeDivider = divider;
+
+      let isDragging = false;
+
+      function updatePosition(clientX: number) {
+        const rect = container.getBoundingClientRect();
+        let x = clientX - rect.left;
+        let percentage = (x / rect.width) * 100;
+        percentage = Math.max(0, Math.min(100, percentage));
+
+        activeDivider.style.left = `${percentage}%`;
+        activeBeforeLayer.style.clipPath = `inset(0 calc(100% - ${percentage}%) 0 0)`;
+        container.setAttribute('aria-valuenow', Math.round(percentage).toString());
+      }
+
+      // Pointer events for unified mouse + touch handling
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        container.setPointerCapture(e.pointerId);
+        updatePosition(e.clientX);
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+      });
+
+      function stopDragging(e: PointerEvent) {
+        if (isDragging) {
+          isDragging = false;
+          try {
+            container.releasePointerCapture(e.pointerId);
+          } catch {
+            // pointer capture already released
+          }
+        }
+      }
+
+      container.addEventListener('pointerup', stopDragging);
+      container.addEventListener('pointercancel', stopDragging);
+
+      // Keyboard accessibility (Left / Right arrow keys)
+      container.addEventListener('keydown', (e) => {
+        const currentVal = parseInt(container.getAttribute('aria-valuenow') || '50', 10);
+        let newVal = currentVal;
+
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          newVal = Math.max(0, currentVal - 5);
+          e.preventDefault();
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          newVal = Math.min(100, currentVal + 5);
+          e.preventDefault();
+        } else if (e.key === 'Home') {
+          newVal = 0;
+          e.preventDefault();
+        } else if (e.key === 'End') {
+          newVal = 100;
+          e.preventDefault();
+        }
+
+        if (newVal !== currentVal) {
+          divider.style.left = `${newVal}%`;
+          beforeLayer.style.clipPath = `inset(0 calc(100% - ${newVal}%) 0 0)`;
+          container.setAttribute('aria-valuenow', newVal.toString());
+        }
+      });
+    });
+  }
+
+  // Run on page load and astro page transitions
+  setupBeforeAfterSliders();
+  document.addEventListener('astro:page-load', setupBeforeAfterSliders);
+</script>

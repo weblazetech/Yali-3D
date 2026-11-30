@@ -1,112 +1,822 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import TreatmentSelector from '../../components/TreatmentSelector.astro';
-import EnquiryPanel from '../../components/EnquiryPanel.astro';
 import Icon from '../../components/Icon.astro';
-import { treatments } from '../../data/treatments';
+import { clinicalTreatments } from '../../data/treatments';
 
-const stages = [
+const categories = [
+  { id: 'all', label: 'All Procedures' },
+  { id: 'implants', label: 'Implantology & Surgery' },
+  { id: 'restorative', label: 'Restorative & Endodontics' },
+  { id: 'orthodontics', label: 'Orthodontics & Aligners' },
+  { id: 'prosthodontics', label: 'Prosthodontics & Dentures' },
+  { id: 'pediatric', label: 'Pediatric Care' },
+  { id: 'maxillofacial', label: 'Hospital Maxillofacial' },
+];
+
+const generalFaqs = [
   {
-    title: 'What the treatment addresses',
-    body: 'The problem it is intended to solve, in plain language.',
+    q: 'How does Yali ensure dental procedures are completely pain-free?',
+    a: 'Every surgical and restorative procedure uses computer-assisted local comfort anesthesia. For anxious patients or complex surgeries, our Chief Surgeon is BLS/ACLS certified and works with an on-call Senior Consultant Anesthesiologist for conscious twilight sedation right inside the clinic.'
   },
   {
-    title: 'What assessment involves',
-    body: 'The examination, history, and tests that inform a plan.',
+    q: 'What is the warranty and authenticity of dental implants at Yali?',
+    a: 'We exclusively use genuine Straumann® (Switzerland) titanium and zirconia implants. Each fixture comes with an official manufacturer serial number, patient passport, and global lifetime warranty recognized worldwide.'
   },
   {
-    title: 'Options that may be considered',
-    body: 'Reasonable alternatives, including the option of no treatment.',
+    q: 'Can root canal treatment (RCT) be completed in a single visit?',
+    a: 'Yes. Most root canals at Yali are completed in a single sitting (45–60 minutes) using dental operating magnification, rotary endodontics, and 3D apex locators, eliminating the need for repeated painful dressing changes.'
   },
   {
-    title: 'What affects timing and cost',
-    body: 'The factors that change the appointments and the cost.',
-  },
-  {
-    title: 'Follow-up',
-    body: 'Aftercare, review, and what to do if something changes.',
-  },
+    q: 'Do I need an outside diagnostic referral before my consultation?',
+    a: 'No. Yali features a full in-house 3D CBCT imaging suite on-site. We capture high-resolution sub-millimeter 3D bone volume mapping and nerve scans during your first consultation with zero outside lab referral delays.'
+  }
 ];
 ---
 
 <BaseLayout
-  title="Treatments"
-  description="Browse Yali Dental Clinic treatment information by concern: tooth pain or damage, missing teeth, and surgical concerns. Every page explains assessment, options, timing, cost, and follow-up."
+  title="Specialist Treatments & Clinical Protocols | Yali Dental Clinic Hyderabad"
+  description="Explore dedicated clinical sub-pages for dental implants, zygomatic surgery, single-sitting root canals, zirconia crowns, clear aligners, and maxillofacial surgery at Yali Dental Clinic."
 >
-  <PageHeader
-    title="Treatments at Yali"
-    lead="Start with the concern you have. Each treatment page explains what assessment involves, the options that may be considered, and what follow-up looks like."
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Treatments' }]}
-    asideHeading="All treatment areas"
-    asideLinks={treatments.map((treatment) => ({ label: treatment.cardTitle, href: treatment.href }))}
-  />
+  <!-- 1. Treatments Hero Header -->
+  <header class="treatments-hero">
+    <div class="container treatments-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Treatments</li>
+        </ol>
+      </nav>
 
-  <section class="section section--tight" aria-labelledby="concerns-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Browse by concern</p>
-        <h2 id="concerns-heading">What brings you here?</h2>
-        <p class="lede">
-          Selecting a concern is a way to navigate, not a diagnosis. Nothing here recommends a treatment or confirms
-          that it is suitable for you.
+      <div class="treatments-hero__content">
+        <div class="sub-badge">CLINICAL TREATMENT DIRECTORY</div>
+        <h1 class="treatments-hero__title">
+          Specialist Surgical & Restorative Procedures
+        </h1>
+        <p class="treatments-hero__lead">
+          Explore our specialist treatments below. Select any procedure card to preview its clinical indications, materials, and surgical protocols, then view its dedicated page for full procedural details.
+        </p>
+
+        <!-- 4 Hospital Trust Pills -->
+        <div class="clinical-badges-strip">
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>100% Straumann® (Swiss)</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>In-House 3D CBCT Imaging</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Class-B Pre-Vacuum Sterility</span>
+          </div>
+          <div class="clinical-badge-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <span>BLS / ACLS Certified Surgeon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Interactive Treatments Directory: 2-by-2 Grid Layout -->
+  <section class="section section--directory" id="directory">
+    <div class="container directory-container">
+      <!-- Horizontal Filter Slider (Single scrollable line with arrow controls) -->
+      <div class="category-filter-slider-wrap">
+        <button
+          type="button"
+          class="filter-nav-btn filter-nav-btn--prev"
+          aria-label="Scroll filters left"
+          data-filter-scroll="left"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="category-filter-bar" id="category-filter-bar">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`category-filter-btn ${idx === 0 ? 'category-filter-btn--active' : ''}`}
+              data-filter={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          class="filter-nav-btn filter-nav-btn--next"
+          aria-label="Scroll filters right"
+          data-filter-scroll="right"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 2-by-2 Treatment Cards Grid (2, 2, 2...) with Single Open Accordion -->
+      <div class="treatment-cards-grid" id="treatment-grid">
+        {clinicalTreatments.map((t, index) => (
+          <details
+            class="treatment-stack-card"
+            name="treatment-accordion"
+            data-category={t.category}
+            open={index === 0}
+          >
+            <summary class="stack-card__header">
+              <div class="stack-card__header-main">
+                <div class="stack-card__labels">
+                  <span class="stack-card__category">{t.categoryLabel}</span>
+                  {t.badge && <span class="stack-card__pill-badge">{t.badge}</span>}
+                </div>
+                <h2 class="stack-card__title">{t.title}</h2>
+              </div>
+
+              <!-- Clean chevron at top-right of the card -->
+              <div class="stack-card__chevron-wrap" aria-hidden="true">
+                <svg class="stack-card__chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </summary>
+
+            <div class="stack-card__body">
+              <div class="stack-card__body-inner">
+                <!-- Short 2-line About Description -->
+                <p class="stack-card__about">
+                  {t.summary}
+                </p>
+
+                <!-- Single Action: View More on the right side -->
+                <div class="stack-card__actions">
+                  <a href={`/treatments/${t.slug}`} class="btn btn--primary stack-card__view-btn">
+                    <span>View More</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. General Clinical FAQs -->
+  <section class="section section--faqs" id="faqs">
+    <div class="container faqs-container">
+      <div class="section-heading-centered">
+        <span class="sub-badge">SURGICAL CONFIDENCE</span>
+        <h2 class="section-heading-title">Frequently Asked Clinical Questions</h2>
+        <p class="section-heading-desc">
+          Answers directly from our Chief Oral & Maxillofacial Surgeon on clinical safety, materials, anesthesia, and recovery protocols.
         </p>
       </div>
-      <TreatmentSelector />
-    </div>
-  </section>
 
-  <section class="section section--sand" aria-labelledby="all-treatments-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">All treatment areas</p>
-        <h2 id="all-treatments-heading">Three areas of care</h2>
-        <p class="lede">The treatment information published so far covers these three areas.</p>
-      </div>
-      <div class="treatment-list">
-        {
-          treatments.map((treatment) => (
-            <a class="treatment-row" href={treatment.href}>
-              <h3>{treatment.cardTitle}</h3>
-              <p>{treatment.summary}</p>
-              <span class="treatment-row__arrow" aria-hidden="true">
-                <Icon name="arrow-right" size={16} />
-              </span>
-            </a>
-          ))
-        }
+      <div class="faq-accordion-grid">
+        {generalFaqs.map((faq, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary class="faq-summary">
+              <span class="faq-question">{faq.q}</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="structure-heading">
-    <div class="container">
-      <div class="contact-grid">
-        <div>
-          <div class="section-head">
-            <p class="eyebrow">On every treatment page</p>
-            <h2 id="structure-heading">The same five questions</h2>
-            <p class="lede">
-              Every treatment page follows the same order, so you can compare explanations without hunting for the
-              important part.
-            </p>
-          </div>
-          <ol class="treatment-steps">
-            {
-              stages.map((stage, index) => (
-                <li>
-                  <span class="treatment-steps__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{stage.title}</h3>
-                    <p>{stage.body}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
+  <!-- 4. Hospital Partnership & Safety MoU Card -->
+  <section class="section section--hospital-mou">
+    <div class="container mou-container">
+      <div class="mou-card">
+        <div class="mou-card__badge">TERTIARY HOSPITAL OT BACKUP</div>
+        <h2 class="mou-card__title">Nice Children's Hospital Surgical Partnership</h2>
+        <p class="mou-card__desc">
+          For medically complex cases, pediatric surgeries under full general anesthesia (GA), or severe maxillofacial trauma requiring in-patient monitoring, Dr. Reddy holds formal admitting and operating theatre privileges at Nice Children's Hospital Masab Tank, Hyderabad.
+        </p>
+        <div class="mou-card__action">
+          <a href="/your-visit#safety" class="btn btn--secondary">
+            <span>Inspect Safety Protocols</span>
+            <Icon name="arrow-right" class="btn__icon" />
+          </a>
         </div>
-        <EnquiryPanel heading="A question before you decide?" body="Yali is opening in Hyderabad. Until verified contact details are published, the contact page explains exactly what is confirmed and what is not." />
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* --------------------------------------------------------------------------
+     1. Treatments Hero Header
+     -------------------------------------------------------------------------- */
+  .treatments-hero {
+    background: var(--sand-soft);
+    border-bottom: 1px solid var(--secondary-surface);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .treatments-hero__inner {
+    max-width: 1200px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.5rem;
+    color: var(--line);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--primary-brand);
+  }
+
+  .sub-badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    background: var(--clay-soft);
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .treatments-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: var(--ink-charcoal);
+    line-height: 1.15;
+    margin-bottom: 0.85rem;
+    letter-spacing: -0.02em;
+  }
+
+  .treatments-hero__lead {
+    font-size: clamp(1rem, 1.8vw, 1.18rem);
+    color: var(--ink-muted);
+    line-height: 1.65;
+    max-width: 850px;
+    margin-bottom: 2rem;
+  }
+
+  .clinical-badges-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .clinical-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    box-shadow: 0 2px 8px -2px rgb(56 52 52 / 0.06);
+  }
+
+  .clinical-badge-pill svg {
+    color: var(--primary-brand);
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Directory & 2-by-2 Grid Layout
+     -------------------------------------------------------------------------- */
+  .section--directory {
+    background: var(--primary-bg);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .directory-container {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  /* Single-Line Scrollable Horizontal Slider */
+  .category-filter-slider-wrap {
+    width: 100%;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .category-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0.35rem 0.25rem 0.65rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    flex: 1;
+    /* Never clip start items */
+    justify-content: flex-start;
+  }
+
+  .category-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    color: var(--ink-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s var(--ease);
+    box-shadow: 0 2px 8px -2px rgb(56 52 52 / 0.08);
+  }
+
+  .filter-nav-btn:hover {
+    border-color: var(--primary-brand);
+    color: var(--primary-brand);
+    background: var(--sand-soft);
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 640px) {
+    .filter-nav-btn {
+      display: none; /* Mobile visitors swipe directly */
+    }
+  }
+
+  .category-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--secondary-surface);
+    background: #ffffff;
+    color: var(--ink-charcoal);
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+
+  .category-filter-btn:hover {
+    border-color: var(--primary-brand);
+    color: var(--primary-brand);
+    background: var(--sand-soft);
+  }
+
+  .category-filter-btn--active {
+    background: var(--primary-brand) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-brand) !important;
+    box-shadow: 0 4px 14px -3px rgb(189 39 27 / 0.35);
+  }
+
+  /* 2-by-2 Grid (2, 2, 2...) */
+  .treatment-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .treatment-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .treatment-stack-card {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), transform 0.22s var(--ease);
+    box-shadow: 0 4px 16px -4px rgb(56 52 52 / 0.04);
+  }
+
+  .treatment-stack-card:hover {
+    border-color: rgba(189, 39, 27, 0.45);
+    box-shadow: 0 8px 24px -6px rgb(56 52 52 / 0.08);
+  }
+
+  .treatment-stack-card[open] {
+    border-color: var(--primary-brand);
+    box-shadow: 0 12px 32px -8px rgb(189 39 27 / 0.12);
+  }
+
+  /* Summary Header */
+  .stack-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 2.5vw, 1.65rem) clamp(1.4rem, 3vw, 2rem);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    background: #ffffff;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .stack-card__header::-webkit-details-marker {
+    display: none;
+  }
+
+  .treatment-stack-card[open] .stack-card__header {
+    background: var(--sand-soft);
+    border-bottom: 1px solid var(--secondary-surface);
+  }
+
+  .stack-card__header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  .stack-card__labels {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .stack-card__category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+  }
+
+  .stack-card__pill-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-charcoal);
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .stack-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    color: var(--ink-charcoal);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  /* Clean chevron at top-right of the card (not in a circle, not apart from card) */
+  .stack-card__chevron-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    padding: 0.25rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease), color 0.2s var(--ease);
+  }
+
+  .treatment-stack-card:hover .stack-card__chevron-wrap {
+    color: var(--primary-brand);
+  }
+
+  .treatment-stack-card[open] .stack-card__chevron-wrap {
+    transform: rotate(180deg);
+    color: var(--primary-brand);
+  }
+
+  /* Body Content */
+  .stack-card__body {
+    background: #ffffff;
+  }
+
+  .stack-card__body-inner {
+    padding: clamp(1.35rem, 3vw, 1.85rem) clamp(1.4rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: fadeInSlide 0.25s var(--ease);
+  }
+
+  @keyframes fadeInSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stack-card__about {
+    font-size: clamp(0.96rem, 1.4vw, 1.05rem);
+    line-height: 1.68;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* View More CTA anchored cleanly to the right side of the card */
+  .stack-card__actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding-top: 0.25rem;
+  }
+
+  .stack-card__view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.72rem 1.6rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. FAQs Section
+     -------------------------------------------------------------------------- */
+  .section--faqs {
+    background: var(--sand-soft);
+    border-top: 1px solid var(--secondary-surface);
+    border-bottom: 1px solid var(--secondary-surface);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .faqs-container {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .section-heading-centered {
+    text-align: center;
+    max-width: 720px;
+    margin-inline: auto;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .section-heading-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.8vw, 2.6rem);
+    color: var(--ink-charcoal);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-heading-desc {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .faq-accordion-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.2s var(--ease);
+  }
+
+  .faq-item[open] {
+    border-color: var(--primary-brand);
+    box-shadow: 0 8px 24px -6px rgb(56 52 52 / 0.08);
+  }
+
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.65rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--ink-charcoal);
+    user-select: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question {
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+
+  .faq-chevron {
+    color: var(--primary-brand);
+    flex-shrink: 0;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 1.65rem 1.4rem;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .faq-answer p {
+    margin: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Tertiary Hospital MoU Card
+     -------------------------------------------------------------------------- */
+  .section--hospital-mou {
+    background: var(--primary-bg);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .mou-container {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .mou-card {
+    background: #ffffff;
+    border: 1px solid var(--secondary-surface);
+    border-left: 4px solid var(--primary-brand);
+    border-radius: 20px;
+    padding: clamp(1.8rem, 4vw, 2.75rem);
+    box-shadow: 0 12px 36px -10px rgb(56 52 52 / 0.06);
+  }
+
+  .mou-card__badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background: var(--sand-soft);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-brand);
+    margin-bottom: 0.85rem;
+  }
+
+  .mou-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    color: var(--ink-charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  .mou-card__desc {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    max-width: 780px;
+  }
+</style>
+
+<script>
+  function setupTreatmentDirectory() {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.category-filter-btn');
+    const cards = document.querySelectorAll<HTMLDetailsElement>('.treatment-stack-card');
+    const scrollBar = document.getElementById('category-filter-bar');
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-filter-scroll="left"]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-filter-scroll="right"]');
+
+    // Horizontal arrow scroll handlers
+    if (scrollBar) {
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          scrollBar.scrollBy({ left: -280, behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          scrollBar.scrollBy({ left: 280, behavior: 'smooth' });
+        });
+      }
+    }
+
+    if (!filterBtns.length || !cards.length) return;
+
+    // Filter Buttons logic
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('category-filter-btn--active'));
+        btn.classList.add('category-filter-btn--active');
+
+        // Smoothly bring clicked pill into view inside the horizontal slider
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+        const filter = btn.dataset.filter || 'all';
+        let firstVisible: HTMLDetailsElement | null = null;
+
+        cards.forEach((card) => {
+          const category = card.dataset.category;
+          const match = filter === 'all' || category === filter;
+          if (match) {
+            card.style.display = 'block';
+            if (!firstVisible) firstVisible = card;
+          } else {
+            card.style.display = 'none';
+            card.open = false;
+          }
+        });
+
+        // Ensure the first visible card in the filtered list is open
+        if (firstVisible) {
+          (firstVisible as HTMLDetailsElement).open = true;
+        }
+      });
+    });
+
+    // Accordion behavior: close other cards when one is opened
+    cards.forEach((card) => {
+      card.addEventListener('toggle', () => {
+        if (card.open) {
+          cards.forEach((other) => {
+            if (other !== card && other.open) {
+              other.open = false;
+            }
+          });
+        }
+      });
+    });
+  }
+
+  setupTreatmentDirectory();
+  document.addEventListener('astro:page-load', setupTreatmentDirectory);
+</script>

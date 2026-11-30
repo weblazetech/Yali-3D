@@ -113,6 +113,26 @@ desktopQuery.addEventListener('change', (event) => {
   if (event.matches) closeMenu();
 });
 
+/* Brand click: smoothly scroll to top when clicked on the home page */
+document.addEventListener('click', (event) => {
+  const target = event.target as HTMLElement | null;
+  const brand = target?.closest<HTMLAnchorElement>('a.brand');
+  if (!brand) return;
+
+  closeMenu();
+  const currentPath = window.location.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '') || '/';
+  if (currentPath === '/') {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: currentMotion() === 'reduced' ? 'auto' : 'smooth',
+    });
+    if (window.location.hash) {
+      history.pushState(null, '', '/');
+    }
+  }
+});
+
 /* Restrained reveals: armed only below the fold, never hiding content on load. */
 const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
 if (revealItems.length > 0 && currentMotion() === 'full' && 'IntersectionObserver' in window) {
